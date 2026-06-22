@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EU Warehouse Capacity Map · JDL Sales Knowledge Base</title>
+<style>
+  :root { --red:#E31837; --dark:#1a1a2e; --border:#e5e7eb; --sub:#6b7280; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; background:#f3f4f6; color:#1f2937; }
+
+  nav {
+    background:var(--dark); color:#fff; padding:12px 32px;
+    font-size:13px; display:flex; align-items:center; gap:10px;
+    border-bottom:3px solid var(--red);
+  }
+  nav a { color:#f9a8d4; text-decoration:none; }
+  nav a:hover { text-decoration:underline; }
+  nav span { opacity:.4; }
+
+  header {
+    background:var(--dark); color:#fff;
+    padding:24px 32px 20px; border-bottom:4px solid var(--red);
+  }
+  header h1 { font-size:22px; font-weight:800; }
+  header p { font-size:13px; opacity:.7; margin-top:4px; }
+
+  .stat-bar {
+    background:#fff; border-bottom:1px solid var(--border);
+    padding:12px 32px; display:flex; gap:32px; flex-wrap:wrap;
+  }
+  .stat { text-align:center; }
+  .stat .num { font-size:22px; font-weight:900; color:var(--red); }
+  .stat .lbl { font-size:11px; color:var(--sub); }
+
+  main { max-width:1200px; margin:24px auto; padding:0 24px 60px; }
+
+  .section-title {
+    font-size:12px; font-weight:700; text-transform:uppercase;
+    letter-spacing:1.5px; color:var(--red); margin:28px 0 12px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .section-title::after { content:''; flex:1; height:1px; background:var(--border); }
+
+  .country-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:16px; }
+
+  .country-card {
+    background:#fff; border:1px solid var(--border); border-radius:10px; overflow:hidden;
+  }
+  .country-card .ch {
+    background:var(--dark); color:#fff; padding:10px 16px;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .country-card .ch h3 { font-size:15px; font-weight:700; }
+  .country-card .ch .badge {
+    font-size:11px; padding:2px 8px; border-radius:20px;
+    background:var(--red); color:#fff; font-weight:600;
+  }
+  .country-card .ch .badge.green { background:#059669; }
+  .country-card .ch .badge.yellow { background:#d97706; }
+
+  .wh-table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  .wh-table th {
+    background:#f9fafb; padding:6px 12px; text-align:left;
+    font-size:11px; color:var(--sub); font-weight:600;
+    border-bottom:1px solid var(--border);
+  }
+  .wh-table td { padding:7px 12px; border-bottom:1px solid #f3f4f6; vertical-align:top; }
+  .wh-table tr:last-child td { border-bottom:none; }
+
+  .util-bar { display:flex; align-items:center; gap:6px; }
+  .util-track { flex:1; max-width:70px; height:7px; background:#e5e7eb; border-radius:4px; overflow:hidden; }
+  .util-fill { height:100%; border-radius:4px; }
+
+  .prospect-box {
+    background:#fef2f2; border-left:3px solid var(--red);
+    margin:0 12px 12px; padding:8px 12px; border-radius:6px;
+    font-size:12px; color:#374151;
+  }
+  .prospect-box strong { color:var(--red); }
+
+  .priority-box {
+    background:var(--dark); color:#fff; border-radius:10px;
+    padding:18px 22px; margin-top:28px;
+  }
+  .priority-box h3 { color:#fbbf24; font-size:14px; font-weight:700; margin-bottom:12px; }
+  .priority-list { list-style:none; display:flex; flex-direction:column; gap:8px; }
+  .priority-list li {
+    background:rgba(255,255,255,.07); border-radius:7px;
+    padding:10px 14px; font-size:13px; display:flex; gap:12px; align-items:start;
+  }
+  .priority-list li .num {
+    background:var(--red); color:#fff; border-radius:50%;
+    width:20px; height:20px; display:flex; align-items:center; justify-content:center;
+    font-size:11px; font-weight:700; flex-shrink:0; margin-top:1px;
+  }
+  .priority-list li .desc { line-height:1.5; }
+  .priority-list li .desc strong { color:#f9a8d4; }
+
+  .type-legend { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+  .type-pill {
+    font-size:11px; padding:3px 10px; border-radius:20px; font-weight:600;
+    border:1px solid var(--border);
+  }
+
+  footer { text-align:center; padding:20px; font-size:12px; color:var(--sub); border-top:1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html">← Knowledge Base Home</a>
+  <span>/</span>
+  <span>EU Warehouse Capacity Map</span>
+</nav>
+
+<header>
+  <h1>🏭 EU Warehouse Capacity Map &amp; Sales Battle Book</h1>
+  <p>JD Logistics Europe · Apr 2026 · Sales Briefing · 9 Countries · 30 Warehouses</p>
+</header>
+
+<div class="stat-bar">
+  <div class="stat"><div class="num">30</div><div class="lbl">Total Warehouses</div></div>
+  <div class="stat"><div class="num">9</div><div class="lbl">Countries</div></div>
+  <div class="stat"><div class="num">16/14</div><div class="lbl">Self-Op / Co-WH</div></div>
+  <div class="stat"><div class="num">~195k</div><div class="lbl">CBM (Self-Op Planned)</div></div>
+  <div class="stat"><div class="num">~32k</div><div class="lbl">Free Pallet Slots</div></div>
+  <div class="stat"><div class="num">2/1</div><div class="lbl">New (Q2'26) / Planned</div></div>
+</div>
+
+<main>
+
+  <div class="type-legend">
+    <span class="type-pill" style="background:#fef2f2;color:#991b1b;">🔴 SMB</span>
+    <span class="type-pill" style="background:#fffbeb;color:#92400e;">📦 Bulky</span>
+    <span class="type-pill" style="background:#fdf4ff;color:#7e22ce;">☢️ DG Dangerous Goods</span>
+    <span class="type-pill" style="background:#f0fdf4;color:#065f46;">👗 Fashion</span>
+    <span class="type-pill" style="background:#eff6ff;color:#1e40af;">📱 3C/TAPA-C</span>
+    <span class="type-pill" style="background:#fefce8;color:#713f12;">☀️ Solar</span>
+    <span class="type-pill" style="background:#f0f9ff;color:#075985;">🚗 Auto Parts</span>
+    <span class="type-pill" style="background:#f0fdf4;color:#14532d;">🍎 Food</span>
+  </div>
+
+  <div class="section-title">Warehouse Details by Country</div>
+  <div class="country-grid">
+
+    <!-- Germany -->
+    <div class="country-card">
+      <div class="ch">
+        <h3>🇩🇪 Germany — 7 Warehouses</h3>
+        <div class="badge yellow">~8.3k Free Pallets</div>
+      </div>
+      <table class="wh-table">
+        <tr><th>Warehouse</th><th>Type</th><th>Utilization</th><th>Free Pallets</th></tr>
+        <tr>
+          <td>Dortmund/Unna</td><td>SMB B2C</td>
+          <td><div class="util-bar"><div class="util-track"><div class="util-fill" style="width:51%;background:#f59e0b;"></div></div>51%</div></td>
+          <td>1,900</td>
+        </tr>
+        <tr>
+          <td>Frankfurt 1</td><td>General UN3480/81</td>
+          <td><div class="util-bar"><div class="util-track"><div class="util-fill" style="width:50%;background:#f59e0b;"></div></div>50%</div></td>
+          <td>3,400</td>
+        </tr>
+        <tr>
+          <td>Duisburg DG <span style="background:#059669;color:#fff;font-size:10px;padding:1px 5px;border-radius:3px;">NEW</span></td><td>DG Q2'26</td>
+          <td><div class="util-bar"><div class="util-track"><div class="util-fill" style="width:25%;background:#10b981;"></div></div>25%</div></td>
+          <td>3,000</td>
+        </tr>
+        <tr><td colspan="4" style="background:#fef9f0;color:#92400e;font-size:11px;padding:5px 12px;">4 co-warehouses (Duisburg/Essen×2/Halle) shutting down throughout 2026</td></tr>
+      </table>
+      <div class="prospect-box"><strong>Target Customers:</strong> Gotion, CATL, EcoFlow, Bluetti (DG) · Anker, Roborock, Temu (SMB B2C)</div>
+    </div>
+
+    <!-- Poland -->
+    <div class="country-card">
+      <div class="ch">
+        <h3>🇵🇱 Poland — 5 Warehouses</h3>
+        <div class="badge green">~12k+ Free Pallets</div>
+      </div>
+      <table class="wh-table">
+        <tr><th>Warehouse</th><th>Type</th><th>Utilization</th><th>Free Pallets</th></tr>
+        <tr>
+          <td>Warsaw 1</td><td>Food (Biedronka)</td>
+          <td><div class="util-bar"><div class="util-track"><div class="util-fill" style="width:61%;background:#f59e0b;"></div></div>61%</div></td>
+          <td>1,100</td>
+        </tr>
+        <tr>
+          <td>Warsaw 2</td><td>General (BYD+3k)</td>
+          <td><div class="util-bar"><div class="util-track"><div class="util-fill" style="width:67%;background:#f59e0b;"></div></div>67%</div></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>Warsaw 3</td><td>Bulky (Xiaomi TV)</td>
+          <td><div class="util-bar"><div class="util-track"><div class="util-fill" style="width:49%;background:#f59e0b;"></div></div>49%</div></td>
+          <td>12,000</td>
+        </tr>
+        <tr>
+          <td>Poznań <span style="background:#059669;color:#fff;font-size:10px;padding:1px 5px;border-radius:3px;">NEW Apr'26</span></td><td>SMB AMR Automated</td>
+          <td><div class="util-bar"><div class="util-track"><div class="util-fill" style="width:8%;background:#10b981;"></div></div>8%</div></td>
+          <td>10,000 sqm</td>
+        </tr>
+      </table>
+      <div class="prospect-box"><strong>Target Customers:</strong> Hisense, Dreame, TCL, Haier, Midea (Bulky) · Temu, Allegro, LPP (B2C)</div>
+    </div>
+
+    <!-- France -->
+    <div class="country-card">
+      <div class="ch">
+        <h3>🇫🇷 France — 4 Warehouses</h3>
+        <div class="badge yellow">High Utilization, Strong Pipeline</div>
+      </div>
+      <table class="wh-table">
+        <tr><th>Warehouse</th><th>Type</th><th>Utilization</th><th>Free Pallets</th></tr>
+        <tr>
+          <td>Paris 1 (Dugny)</td><td>SMB (Bulky full)</td>
+          <td><div class="util-bar"><div class="util-track"><div class="util-fill" style="width:88%;background:#ef4444;"></div></div>88%</div></td>
+          <td>2,600</td>
+        </tr>
+        <tr>
+          <td>Amiens 1</td><td>DG + Auto Parts</td>
+          <td><div class="util-bar"><div class="util-track"><div class="util-fill" style="width:83%;background:#ef4444;"></div></div>83%</div></td>
+          <td>588</td>
+        </tr>
+        <tr>
+          <td>Paris Co (Bruyères)</td><td>Bulky — No DG</td>
+          <td><div class="util-bar"><div class="util-track"><div class="util-fill" style="width:85%;background:#ef4444;"></div></div>85%</div></td>
+          <td>n/a</td>
+        </tr>
+        <tr>
+          <td>Amiens Car-Parts Co</td><td>Auto Parts UN3480/81</td>
+          <td><div class="util-bar"><div class="util-track"><div class="util-fill" style="width:75%;background:#f59e0b;"></div></div>75%</div></td>
+          <td>n/a</td>
+        </tr>
+      </table>
+      <div class="prospect-box"><strong>Target Customers:</strong> MG Motor, Stellantis (auto parts) · Temu, Shein, Decathlon (SMB/Bulky)<br><strong>Active Pipeline:</strong> Xiaomi TV, BYD, HALARA</div>
+    </div>
+
+    <!-- UK -->
+    <div class="country-card">
+      <div class="ch">
+        <h3>🇬🇧 UK — 4 Warehouses</h3>
+        <div class="badge green">Coventry Bulky ~1.9k Free</div>
+      </div>
+      <table class="wh-table">
+        <tr><th>Warehouse</th><th>Type</th><th>Utilization</th><th>Free Pallets</th></tr>
+        <tr>
+          <td>Birmingham SMB 1</td><td>SMB (battery/liquid confirm)</td>
+          <td><div class="util-bar"><div class="util-track"><div class="util-fill" style="width:76%;background:#f59e0b;"></div></div>76%</div></td>
+          <td>292</td>
+        </tr>
+        <tr>
+          <td>Coventry Bulky 1</td><td>Bulky Cross-dock/FBA</td>
+          <td><div class="util-bar"><div class="util-track"><div class="util-fill" style="width:23%;background:#10b981;"></div></div>23%</div></td>
+          <td>1,900</td>
+        </tr>
+        <tr>
+          <td>Coventry Bulky 2 <span style="background:#3b82f6;color:#fff;font-size:10px;padding:1px 5px;border-radius:3px;">Planned</span></td><td>Bulky — pending go-live</td>
+          <td>—</td><td>n/a</td>
+        </tr>
+        <tr>
+          <td>Birmingham Co-WH</td><td>~3k sqm available</td>
+          <td><div class="util-bar"><div class="util-track"><div class="util-fill" style="width:100%;background:#ef4444;"></div></div>100%</div></td>
+          <td>n/a</td>
+        </tr>
+      </table>
+      <div class="prospect-box"><strong>Target Customers:</strong> EcoFlow, Hisense, Dreame, Midea (Bulky) · Anker, Tineco (SMB)</div>
+    </div>
+
+    <!-- Netherlands -->
+    <div class="country-card">
+      <div class="ch">
+        <h3>🇳🇱 Netherlands — 4 Warehouses</h3>
+        <div class="badge green">Venray2 opened May '26 ~4.9k Free</div>
+      </div>
+      <table class="wh-table">
+        <tr><th>Warehouse</th><th>Type</th><th>Utilization</th><th>Free Pallets</th></tr>
+        <tr>
+          <td>Venray 1</td><td>Fashion (HKM dedicated)</td>
+          <td><div class="util-bar"><div class="util-track"><div class="util-fill" style="width:65%;background:#f59e0b;"></div></div>65%</div></td>
+          <td>1,200</td>
+        </tr>
+        <tr>
+          <td>Venray 2 <span style="background:#059669;color:#fff;font-size:10px;padding:1px 5px;border-radius:3px;">NEW May</span></td><td>Fashion (mostly empty)</td>
+          <td><div class="util-bar"><div class="util-track"><div class="util-fill" style="width:22%;background:#10b981;"></div></div>22%</div></td>
+          <td>4,900</td>
+        </tr>
+        <tr>
+          <td>Tilburg SMB 1</td><td>3C/TAPA-C High-Value</td>
+          <td><div class="util-bar"><div class="util-track"><div class="util-fill" style="width:100%;background:#ef4444;"></div></div>100%</div></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>Rotterdam 2/3 Co</td><td>Solar (Longi 12k sqm)</td>
+          <td><div class="util-bar"><div class="util-track"><div class="util-fill" style="width:100%;background:#ef4444;"></div></div>100%</div></td>
+          <td>n/a</td>
+        </tr>
+      </table>
+      <div class="prospect-box"><strong>Target Customers:</strong> Shein, Zalando, Temu (Fashion) · DJI, Xiaomi NL, Samsung (3C/TAPA)</div>
+    </div>
+
+    <!-- Belgium -->
+    <div class="country-card">
+      <div class="ch">
+        <h3>🇧🇪 Belgium — 2 Warehouses</h3>
+        <div class="badge" style="background:#6b7280;">Solar Dedicated · Antwerp Gateway</div>
+      </div>
+      <table class="wh-table">
+        <tr><th>Warehouse</th><th>Type</th><th>Utilization</th><th>Free Area</th></tr>
+        <tr>
+          <td>Antwerp Co</td><td>Solar (Longi 58k sqm)</td>
+          <td><div class="util-bar"><div class="util-track"><div class="util-fill" style="width:60%;background:#f59e0b;"></div></div>60%</div></td>
+          <td>~23k sqm</td>
+        </tr>
+        <tr>
+          <td>Zeebrugge 15</td><td>Solar (10k sqm)</td>
+          <td><div class="util-bar"><div class="util-track"><div class="util-fill" style="width:50%;background:#f59e0b;"></div></div>50%</div></td>
+          <td>4,500 sqm</td>
+        </tr>
+      </table>
+      <div class="prospect-box"><strong>Target Customers:</strong> JinkoSolar, Trina, JA Solar, Canadian Solar, BayWa r.e.</div>
+    </div>
+
+    <!-- Spain -->
+    <div class="country-card">
+      <div class="ch">
+        <h3>🇪🇸 Spain — 1 Warehouse</h3>
+        <div class="badge yellow">Iberia's Only Footprint · High Growth Potential</div>
+      </div>
+      <table class="wh-table">
+        <tr><th>Warehouse</th><th>Type</th><th>Utilization</th><th>Notes</th></tr>
+        <tr>
+          <td>Madrid Co</td><td>General + DG &lt;100Wh</td>
+          <td><div class="util-bar"><div class="util-track"><div class="util-fill" style="width:85%;background:#ef4444;"></div></div>85%</div></td>
+          <td>Flexible expansion</td>
+        </tr>
+      </table>
+      <div class="prospect-box"><strong>Target Customers:</strong> Xiaomi Spain, Dreame, MediaMarkt, PcComponentes</div>
+    </div>
+
+    <!-- Italy -->
+    <div class="country-card">
+      <div class="ch">
+        <h3>🇮🇹 Italy — 2 Warehouses</h3>
+        <div class="badge" style="background:#ef4444;">Recommend Assessing New 3PL Partners</div>
+      </div>
+      <table class="wh-table">
+        <tr><th>Warehouse</th><th>Type</th><th>Utilization</th><th>Notes</th></tr>
+        <tr>
+          <td>Milan Co 1</td><td>General (low cooperation)</td>
+          <td>n/a</td>
+          <td>Recommend switching 3PL</td>
+        </tr>
+        <tr>
+          <td>Milan Co 2</td><td>General (case-by-case)</td>
+          <td><div class="util-bar"><div class="util-track"><div class="util-fill" style="width:100%;background:#ef4444;"></div></div>100%</div></td>
+          <td>Flexible</td>
+        </tr>
+      </table>
+      <div class="prospect-box"><strong>Target Customers:</strong> Dreame, Xiaomi IT, Anker, Roborock, Ecovacs</div>
+    </div>
+
+    <!-- Hungary -->
+    <div class="country-card">
+      <div class="ch">
+        <h3>🇭🇺 Hungary — 1 Warehouse</h3>
+        <div class="badge green">AMR Ready · EV Corridor Strategic WH</div>
+      </div>
+      <table class="wh-table">
+        <tr><th>Warehouse</th><th>Type</th><th>Utilization</th><th>Free Pallets</th></tr>
+        <tr>
+          <td>Budapest Co ▲AMR</td><td>General — EU Battery Corridor</td>
+          <td><div class="util-bar"><div class="util-track"><div class="util-fill" style="width:50%;background:#f59e0b;"></div></div>50%</div></td>
+          <td>4,100</td>
+        </tr>
+      </table>
+      <div class="prospect-box"><strong>Target Customers:</strong> CATL (Debrecen), BYD (Szeged), Samsung SDI (Göd), Lenovo (Üllő)<br><em>Serving Debrecen/Szeged/Göd EV industrial clusters</em></div>
+    </div>
+
+  </div>
+
+  <!-- Campaign Priorities -->
+  <div class="priority-box">
+    <h3>🎯 This Month (April) Campaign Priorities — NEXT 30 DAYS</h3>
+    <ul class="priority-list">
+      <li>
+        <span class="num">1</span>
+        <span class="desc"><strong>Poznań B2C Ramp-Up</strong> — New warehouse opened April, 8k sqm AMR automated, currently only 8% utilized — prioritize Hisense/Dreame/TCL bulky and Temu/Allegro B2C</span>
+      </li>
+      <li>
+        <span class="num">2</span>
+        <span class="desc"><strong>Duisburg DG Pre-Sales</strong> — DG warehouse going live Q2'26 — begin pre-booking outreach to Gotion, CATL, EcoFlow and other DG battery clients now</span>
+      </li>
+      <li>
+        <span class="num">3</span>
+        <span class="desc"><strong>Coventry Bulky UK Fill</strong> — Only 23% utilized, ~1,900 free pallet slots — target EcoFlow, Hisense, Midea bulky goods</span>
+      </li>
+      <li>
+        <span class="num">4</span>
+        <span class="desc"><strong>Venray 2 Fashion Warehouse</strong> — Opened May, ~4,900 free pallets — target Shein, Zalando, Temu fashion cross-border clients</span>
+      </li>
+      <li>
+        <span class="num">5</span>
+        <span class="desc"><strong>Budapest EV Corridor</strong> — AMR ready, 50% utilization — pitch to CATL/BYD/Samsung SDI and other Hungarian EV cluster clients</span>
+      </li>
+    </ul>
+  </div>
+
+</main>
+
+<footer>
+  Source: JD Logistics EU weekly update (Apr 2026) · Warehouse.xlsx · <a href="index.html">Return to Knowledge Base Home</a>
+</footer>
+
+</body>
+</html>

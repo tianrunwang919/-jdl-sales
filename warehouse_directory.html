@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Warehouse Directory · JDL Sales Knowledge Base</title>
+<style>
+  :root { --red:#E31837; --dark:#1a1a2e; --border:#e5e7eb; --sub:#6b7280; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; background:#f3f4f6; color:#1f2937; font-size:13px; }
+
+  nav { background:var(--dark); color:#fff; padding:12px 32px; font-size:13px; display:flex; align-items:center; gap:10px; border-bottom:3px solid var(--red); }
+  nav a { color:#f9a8d4; text-decoration:none; }
+  nav span { opacity:.4; }
+
+  header { background:var(--dark); color:#fff; padding:24px 32px 20px; border-bottom:4px solid var(--red); }
+  header h1 { font-size:22px; font-weight:800; }
+  header p { font-size:13px; opacity:.7; margin-top:4px; }
+
+  main { max-width:1200px; margin:24px auto; padding:0 24px 60px; }
+
+  .tabs { display:flex; gap:0; border-bottom:2px solid var(--border); margin-bottom:20px; }
+  .tab {
+    padding:10px 20px; cursor:pointer; font-size:13px; font-weight:600;
+    color:var(--sub); border-bottom:2px solid transparent; margin-bottom:-2px;
+    transition:color .15s, border-color .15s;
+  }
+  .tab.active { color:var(--red); border-bottom-color:var(--red); }
+
+  .tab-content { display:none; }
+  .tab-content.active { display:block; }
+
+  .section-title {
+    font-size:12px; font-weight:700; text-transform:uppercase;
+    letter-spacing:1.5px; color:var(--red); margin:20px 0 12px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .section-title::after { content:''; flex:1; height:1px; background:var(--border); }
+
+  .wh-table { width:100%; border-collapse:collapse; font-size:12px; background:#fff; border-radius:10px; overflow:hidden; border:1px solid var(--border); }
+  .wh-table th { background:var(--dark); color:#fff; padding:9px 12px; text-align:left; font-size:11px; white-space:nowrap; }
+  .wh-table td { padding:9px 12px; border-bottom:1px solid #f3f4f6; vertical-align:top; line-height:1.5; }
+  .wh-table tr:last-child td { border-bottom:none; }
+  .wh-table .country-row { background:#1f2937; color:#fff; font-weight:700; font-size:11px; letter-spacing:1px; }
+
+  .util-bar { display:flex; align-items:center; gap:5px; white-space:nowrap; }
+  .util-track { width:50px; height:6px; background:#e5e7eb; border-radius:3px; overflow:hidden; flex-shrink:0; }
+  .util-fill { height:100%; border-radius:3px; }
+
+  .note { font-size:11px; color:#6b7280; }
+  .badge-new { background:#d1fae5; color:#065f46; font-size:10px; padding:1px 5px; border-radius:3px; font-weight:600; }
+  .badge-sunset { background:#fef2f2; color:var(--red); font-size:10px; padding:1px 5px; border-radius:3px; font-weight:600; }
+  .badge-amr { background:#eff6ff; color:#1d4ed8; font-size:10px; padding:1px 5px; border-radius:3px; font-weight:600; }
+
+  footer { text-align:center; padding:20px; font-size:12px; color:var(--sub); border-top:1px solid var(--border); }
+</style>
+<script>
+function showTab(id) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelector('[data-tab="'+id+'"]').classList.add('active');
+  document.getElementById(id).classList.add('active');
+}
+</script>
+</head>
+<body>
+
+<nav>
+  <a href="index.html">← Knowledge Base Home</a>
+  <span>/</span>
+  <span>Warehouse Directory</span>
+</nav>
+
+<header>
+  <h1>🗂️ Warehouse Directory</h1>
+  <p>Self-Operated + Co-Warehouses · Codes / Addresses / Slot Types / Remaining Capacity · Source: Warehouse.xlsx</p>
+</header>
+
+<main>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="self-op" onclick="showTab('self-op')">Self-Operated Warehouses</div>
+    <div class="tab" data-tab="co-wh" onclick="showTab('co-wh')">Co-Warehouses</div>
+  </div>
+
+  <!-- Self-operated -->
+  <div id="self-op" class="tab-content active">
+    <table class="wh-table">
+      <tr>
+        <th>Country</th><th>Warehouse Name</th><th>Code</th><th>Address</th>
+        <th>Utilization</th><th>Available Slots</th><th>Product Category</th><th>Notes</th>
+      </tr>
+
+      <!-- Germany -->
+      <tr class="country-row"><td colspan="8">🇩🇪 Germany</td></tr>
+      <tr>
+        <td>DE</td>
+        <td><strong>Frankfurt WH 1</strong></td>
+        <td>C0000000197</td>
+        <td>Kasseler Str. 7, 35418 Buseck</td>
+        <td><div class="util-bar"><div class="util-track"><div class="util-fill" style="width:49%;background:#f59e0b;"></div></div>~49%</div></td>
+        <td>1,990 sorter; 3,445 racking; 0 floor</td>
+        <td>General goods; UN3481/3480 requires MSDS; mid-size; B2C co-located</td>
+        <td class="note">8,643 CBM remaining</td>
+      </tr>
+      <tr>
+        <td>DE</td>
+        <td><strong>Dortmund WH 1 (Unna)</strong></td>
+        <td>C0000001025</td>
+        <td>Otto-Hahn-Straße 6, 59423 Unna</td>
+        <td><div class="util-bar"><div class="util-track"><div class="util-fill" style="width:32%;background:#10b981;"></div></div>~32%</div></td>
+        <td>55,104 sorter; 3,137 racking; 10 floor</td>
+        <td>General goods; small-medium size; B2C priority</td>
+        <td class="note">Racking: no new clients for now (Bambu large inbound plan); floor stacking tight</td>
+      </tr>
+      <tr>
+        <td>DE</td>
+        <td><strong>Duisburg DG WH</strong> <span class="badge-new">NEW Q2'26</span></td>
+        <td>C0020000043 / C0020000050</td>
+        <td>Marseiller Str. 16, 47229 Duisburg</td>
+        <td><div class="util-bar"><div class="util-track"><div class="util-fill" style="width:25%;background:#10b981;"></div></div>~25%</div></td>
+        <td>Hall E standard 2,184; Hall F DG 1,480; total 3,664</td>
+        <td>DG-certified WH; primarily accepts DG; same-client mixed standard+DG accepted</td>
+        <td class="note">Racking construction expected through end of July — pre-sales booking available now</td>
+      </tr>
+
+      <!-- Poland -->
+      <tr class="country-row"><td colspan="8">🇵🇱 Poland</td></tr>
+      <tr>
+        <td>PL</td>
+        <td><strong>Warsaw SMB WH 1</strong></td>
+        <td>C0000001022</td>
+        <td>Aleja Katowicka 283, 05-830 Urzut</td>
+        <td><div class="util-bar"><div class="util-track"><div class="util-fill" style="width:66%;background:#f59e0b;"></div></div>66%</div></td>
+        <td>210 sorter; 626 racking; 93 floor</td>
+        <td>Food; Biedronka dedicated</td>
+        <td class="note">Actual slot utilization ~95%; no space for new clients</td>
+      </tr>
+      <tr>
+        <td>PL</td>
+        <td><strong>Poznań WH</strong> <span class="badge-new">NEW Apr'26</span> <span class="badge-amr">AMR</span></td>
+        <td>C0000001756 / C0000001375</td>
+        <td>Stachowska 17C, Gądki, Poznań</td>
+        <td><div class="util-bar"><div class="util-track"><div class="util-fill" style="width:7%;background:#10b981;"></div></div>7%</div></td>
+        <td>36,990 sorter; 4,608 racking; 1,152 floor</td>
+        <td>All product types except food and DG; 8,000 sqm AMR automation zone</td>
+        <td class="note">Converted to external orders WH in April; no 2C delivery channel yet; B2B/self-pickup priority</td>
+      </tr>
+      <tr>
+        <td>PL</td>
+        <td><strong>Warsaw WH 2</strong></td>
+        <td>C0000001535</td>
+        <td>MLP Pruszków II, Moszna-Parcela 29</td>
+        <td><div class="util-bar"><div class="util-track"><div class="util-fill" style="width:100%;background:#ef4444;"></div></div>109%</div></td>
+        <td>Essentially full; BYD expansion 3,000 sqm</td>
+        <td>General goods; high-bay racking</td>
+        <td class="note">BYD occupies ~3,000 sqm; relocation being arranged</td>
+      </tr>
+      <tr>
+        <td>PL</td>
+        <td><strong>Warsaw WH 3</strong></td>
+        <td>C0000001841</td>
+        <td>Logistyczna 8, 05-825 Chlebnia</td>
+        <td><div class="util-bar"><div class="util-track"><div class="util-fill" style="width:49%;background:#f59e0b;"></div></div>~49%</div></td>
+        <td>~12,000 free slots / pallet positions</td>
+        <td>B2B floor stacking, customer self-pickup; primarily Xiaomi TV</td>
+        <td class="note">Lease expires Nov 2026; short-term fill clients welcome</td>
+      </tr>
+
+      <!-- France -->
+      <tr class="country-row"><td colspan="8">🇫🇷 France</td></tr>
+      <tr>
+        <td>FR</td>
+        <td><strong>Paris WH 1 (Dugny)</strong></td>
+        <td>C0000001075</td>
+        <td>4 Rue Luzernière, 93440 Dugny</td>
+        <td><div class="util-bar"><div class="util-track"><div class="util-fill" style="width:88%;background:#ef4444;"></div></div>~88%</div></td>
+        <td>410 shelf; 160 racking; floor bulky area over capacity</td>
+        <td>General goods; small-medium size; ICPE certified</td>
+        <td class="note">Xiaomi TV FBA block 4,000 sqm; BYD expansion 3,000 sqm; HALARA in negotiation</td>
+      </tr>
+      <tr>
+        <td>FR</td>
+        <td><strong>Amiens Custom WH 1</strong></td>
+        <td>C0000001619</td>
+        <td>26 Allée de Marseille, 80320 Ablaincourt-Pressoir</td>
+        <td><div class="util-bar"><div class="util-track"><div class="util-fill" style="width:83%;background:#ef4444;"></div></div>~83%</div></td>
+        <td>0 shelf; 400 racking</td>
+        <td>DG and auto parts; UN3480/81</td>
+        <td class="note">Regulation requires French-language FDS for inbound; Yutong block racking 260+112 slots</td>
+      </tr>
+
+      <!-- UK -->
+      <tr class="country-row"><td colspan="8">🇬🇧 United Kingdom</td></tr>
+      <tr>
+        <td>UK</td>
+        <td><strong>Birmingham SMB WH 1</strong></td>
+        <td>C0000000297</td>
+        <td>MPS2, Hudson Way, Magna Park South, Lutterworth</td>
+        <td><div class="util-bar"><div class="util-track"><div class="util-fill" style="width:87%;background:#ef4444;"></div></div>87%</div></td>
+        <td>565 shelf; 562 racking; 29 floor</td>
+        <td>SMB small-medium size; mobile phones/batteries/liquids/food must confirm category</td>
+        <td class="note">~1,000–1,500 CBM fill in negotiation</td>
+      </tr>
+      <tr>
+        <td>UK</td>
+        <td><strong>Coventry Bulky WH 1</strong></td>
+        <td>C0000001571</td>
+        <td>Apollo 7 - Ansty Park, Coventry, CV7 9JU</td>
+        <td><div class="util-bar"><div class="util-track"><div class="util-fill" style="width:23%;background:#10b981;"></div></div>23%</div></td>
+        <td>560 floor; 0 racking</td>
+        <td>Bulky WH; appliances etc.; Cross-dock / FBA transfer</td>
+        <td class="note">~1,900 free pallet slots — priority fill target</td>
+      </tr>
+      <tr>
+        <td>UK</td>
+        <td><strong>Coventry Bulky WH 2</strong> <span class="badge-new">Planned</span></td>
+        <td>C0000001655</td>
+        <td>Apollo 6 - Ansty Park, Coventry, CV7 9JU</td>
+        <td><div class="util-bar"><div class="util-track"><div class="util-fill" style="width:6%;background:#10b981;"></div></div>~6%</div></td>
+        <td>14,452 racking slots; pending go-live</td>
+        <td>Bulky WH; Foxtory and TT projects in progress</td>
+        <td class="note">Expected to fill to 55%; significant space remains</td>
+      </tr>
+
+      <!-- Netherlands -->
+      <tr class="country-row"><td colspan="8">🇳🇱 Netherlands</td></tr>
+      <tr>
+        <td>NL</td>
+        <td><strong>Venray WH 1</strong></td>
+        <td>C0000000314</td>
+        <td>Nieuwhuisweg 20, 5804 AN Venray</td>
+        <td><div class="util-bar"><div class="util-track"><div class="util-fill" style="width:59%;background:#f59e0b;"></div></div>59%</div></td>
+        <td>56,624 sorter; 335 racking; 486 floor</td>
+        <td>Apparel, consumer goods, ambient small-medium parcels</td>
+        <td class="note">HKM dedicated; any additional capacity inbound requires prior consultation</td>
+      </tr>
+      <tr>
+        <td>NL</td>
+        <td><strong>Venray WH 2</strong> <span class="badge-new">NEW May'26</span></td>
+        <td>C0000001781</td>
+        <td>Macroweg 13, 5804CE Venray</td>
+        <td><div class="util-bar"><div class="util-track"><div class="util-fill" style="width:2%;background:#10b981;"></div></div>~2%</div></td>
+        <td>14,984 sorter; 6,053 racking; 528 floor</td>
+        <td>Ambient small-medium parcels, cups, apparel etc.; cannot accept DG</td>
+        <td class="note">Dahua block 3,000 sqm; floor slots full; 2C business requires ≥100 orders/day</td>
+      </tr>
+      <tr>
+        <td>NL</td>
+        <td><strong>Tilburg SMB WH 1</strong></td>
+        <td>C0000001031</td>
+        <td>De Posthoornstraat 1, Tilburg</td>
+        <td><div class="util-bar"><div class="util-track"><div class="util-fill" style="width:77%;background:#f59e0b;"></div></div>77%</div></td>
+        <td>3,569 shelf; 0 racking; 0 floor</td>
+        <td>3C, new energy, high-value goods, medium-large items; DJI, Xiaomi</td>
+        <td class="note">DJI may relocate; upon departure would release 3,000–4,000 sqm</td>
+      </tr>
+    </table>
+
+  </div>
+
+  <!-- Co-Warehouse -->
+  <div id="co-wh" class="tab-content">
+    <table class="wh-table">
+      <tr>
+        <th>Country</th><th>Warehouse Name</th><th>Code</th><th>Address</th>
+        <th>Category / Strategic Purpose</th><th>Notes</th>
+      </tr>
+
+      <tr class="country-row"><td colspan="6">🇩🇪 Germany</td></tr>
+      <tr>
+        <td>DE</td><td><strong>Duisburg Co-WH</strong> <span class="badge-sunset">Closing 2026.5.30</span></td>
+        <td>C0000001068</td><td>Rheinstra 30, 45478, Muelheim an der Ruhr</td>
+        <td>General goods, floor stacking, low value, bulky, white goods</td><td class="note">Closing soon — do not onboard new clients</td>
+      </tr>
+      <tr>
+        <td>DE</td><td><strong>Essen Co-WH 1</strong> <span class="badge-sunset">Closing 2026.5.20</span></td>
+        <td>C0000000851</td><td>Schönscheidtstraße 50, 45307 Essen</td>
+        <td>Class 9 DG, FBA transfer</td><td class="note">Closing soon</td>
+      </tr>
+      <tr>
+        <td>DE</td><td><strong>Essen Co-WH 2</strong> <span class="badge-sunset">Closing 2026.6.30</span></td>
+        <td>C0000001162</td><td>Teilungsweg 29, 45329 Essen</td>
+        <td>General goods, floor stacking, low value, bulky</td><td class="note">Closing soon</td>
+      </tr>
+      <tr>
+        <td>DE</td><td><strong>Halle Co-WH</strong> <span class="badge-sunset">Closing 2026.7.31</span></td>
+        <td>C0000001163</td><td>Reidenburger Str.50, 06116 Halle</td>
+        <td>Class 9 DG</td><td class="note">Closing soon</td>
+      </tr>
+
+      <tr class="country-row"><td colspan="6">🇫🇷 France</td></tr>
+      <tr>
+        <td>FR</td><td><strong>Paris Co-WH</strong></td>
+        <td>C0000001653</td><td>2 route des bosquets, 95820 Bruyères sur Oise</td>
+        <td>General goods, floor stacking, low value, bulky (Yutong temporary WH)</td><td class="note">Cannot accept DG goods</td>
+      </tr>
+
+      <tr class="country-row"><td colspan="6">🇧🇪 Belgium</td></tr>
+      <tr>
+        <td>BE</td><td><strong>Antwerp Co-WH</strong></td>
+        <td>C0000001604</td><td>Schoondonkweg 10, 2830 Willebroek</td>
+        <td>Solar panels; medium-large items (Longi dedicated)</td><td class="note">58,000 sqm; renewed for 2026</td>
+      </tr>
+      <tr>
+        <td>BE</td><td><strong>Zeebrugge Custom WH 15</strong> <span class="badge-new">New 2026</span></td>
+        <td>C0020000057</td><td>Karveelstraat 36, 8380 Zeebrugge</td>
+        <td>Solar; Longi Zeebrugge bonded WH</td><td class="note">10,000 sqm; 4,500 sqm available</td>
+      </tr>
+
+      <tr class="country-row"><td colspan="6">🇳🇱 Netherlands</td></tr>
+      <tr>
+        <td>NL</td><td><strong>Rotterdam WH 2/3</strong></td>
+        <td>C0000001193</td><td>Zwarte zeeweg 8, 3199RA Maasvlakte</td>
+        <td>Solar panels; Longi dedicated</td><td class="note">⚠️ JD WMS not available at this WH; contract renewal in progress (expires May 2026)</td>
+      </tr>
+
+      <tr class="country-row"><td colspan="6">🇪🇸 Spain</td></tr>
+      <tr>
+        <td>ES</td><td><strong>Madrid Co-WH</strong></td>
+        <td>C0000001267</td><td>Rtda. Rene Descartes, Parc. 101, Alcalá de Henares, Madrid</td>
+        <td>General goods and battery products under 100Wh (non-pure electric)</td><td class="note">Flow-through WH; cannot store batteries over 100Wh or chemical DG</td>
+      </tr>
+
+      <tr class="country-row"><td colspan="6">🇮🇹 Italy</td></tr>
+      <tr>
+        <td>IT</td><td><strong>Milan Co-WH 1</strong></td>
+        <td>C0000001238</td><td>Tuvia Italia, SP114 km 8.7, 20080 Albairate MI</td>
+        <td>General goods and battery products under 100Wh</td><td class="note">⚠️ Low cooperation level — recommend contacting procurement for a new supplier</td>
+      </tr>
+      <tr>
+        <td>IT</td><td><strong>Milan Co-WH 2</strong></td>
+        <td>C0000001238</td><td>Viale Europa 50, 20047 Cusago, Mi</td>
+        <td>All goods accepted; advance notification required</td><td class="note">Local company has strong privacy requirements; must inquire in advance before inbound</td>
+      </tr>
+
+      <tr class="country-row"><td colspan="6">🇭🇺 Hungary</td></tr>
+      <tr>
+        <td>HU</td><td><strong>Budapest Co-WH</strong> <span class="badge-amr">AMR</span></td>
+        <td>C0000001523</td><td>2600, Vác Avar Street 5, Budapest</td>
+        <td>General goods; EU Battery Corridor strategic WH</td><td class="note">AGV automation; 3,000 racking slots + 100 floor slots remaining</td>
+      </tr>
+
+      <tr class="country-row"><td colspan="6">🇬🇧 UK</td></tr>
+      <tr>
+        <td>UK</td><td><strong>Birmingham Co-WH 1</strong></td>
+        <td>C0000000351</td><td>DC6 Prologis Park Midpoint, Sutton Coldfield, Birmingham</td>
+        <td>General goods, bulky</td><td class="note">Supplier reserved 5,000 sqm for JDL; currently 2,000 sqm in use</td>
+      </tr>
+    </table>
+  </div>
+
+</main>
+
+<footer>
+  Source: Warehouse.xlsx · <a href="index.html">Return to Knowledge Base Home</a>
+</footer>
+
+</body>
+</html>

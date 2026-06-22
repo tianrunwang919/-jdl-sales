@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quotation Approval Full Guide · JDL Sales Knowledge Base</title>
+<style>
+  :root { --red:#E31837; --dark:#1a1a2e; --border:#e5e7eb; --sub:#6b7280; --green:#059669; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; background:#f3f4f6; color:#1f2937; font-size:14px; line-height:1.6; }
+
+  nav { background:var(--dark); color:#fff; padding:12px 32px; font-size:13px; display:flex; align-items:center; gap:10px; border-bottom:3px solid var(--red); }
+  nav a { color:#f9a8d4; text-decoration:none; }
+  nav span { opacity:.4; }
+
+  header { background:var(--dark); color:#fff; padding:24px 32px 20px; border-bottom:4px solid var(--red); }
+  header h1 { font-size:22px; font-weight:800; }
+  header p { font-size:13px; opacity:.7; margin-top:4px; }
+
+  main { max-width:960px; margin:24px auto; padding:0 24px 60px; }
+
+  .section-title {
+    font-size:12px; font-weight:700; text-transform:uppercase;
+    letter-spacing:1.5px; color:var(--red); margin:32px 0 14px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .section-title::after { content:''; flex:1; height:1px; background:var(--border); }
+
+  .flow { display:flex; flex-direction:column; gap:0; }
+  .flow-step {
+    background:#fff; border:1px solid var(--border); border-radius:10px;
+    padding:14px 18px; position:relative;
+  }
+  .flow-step h4 { font-size:14px; font-weight:700; margin-bottom:4px; }
+  .flow-step p { font-size:12.5px; color:var(--sub); }
+  .flow-arrow { text-align:center; font-size:20px; color:var(--red); padding:4px 0; }
+
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media(max-width:680px) { .two-col { grid-template-columns:1fr; } }
+
+  .card { background:#fff; border:1px solid var(--border); border-radius:10px; padding:18px 20px; }
+  .card h3 { font-size:15px; font-weight:700; margin-bottom:10px; }
+
+  .light-green { background:#f0fdf4; border:1px solid #86efac; border-left:4px solid var(--green); border-radius:8px; padding:14px 18px; }
+  .light-red { background:#fef2f2; border:1px solid #fca5a5; border-left:4px solid var(--red); border-radius:8px; padding:14px 18px; }
+  .light-green h4 { color:var(--green); font-size:14px; font-weight:700; margin-bottom:8px; }
+  .light-red h4 { color:var(--red); font-size:14px; font-weight:700; margin-bottom:8px; }
+  .light-green ul, .light-red ul { padding-left:16px; font-size:13px; }
+  .light-green li, .light-red li { margin-bottom:5px; }
+
+  .approval-table { width:100%; border-collapse:collapse; font-size:13px; background:#fff; border-radius:10px; overflow:hidden; }
+  .approval-table th { background:var(--dark); color:#fff; padding:10px 14px; text-align:left; font-size:12px; }
+  .approval-table td { padding:10px 14px; border-bottom:1px solid var(--border); vertical-align:top; }
+  .approval-table tr:last-child td { border-bottom:none; }
+  .approval-table .badge { display:inline-block; font-size:11px; padding:2px 8px; border-radius:20px; font-weight:600; }
+  .badge-hq { background:#fef2f2; color:var(--red); }
+  .badge-rg { background:#f0fdf4; color:var(--green); }
+
+  .margin-table { width:100%; border-collapse:collapse; font-size:12.5px; background:#fff; border-radius:10px; overflow:hidden; border:1px solid var(--border); }
+  .margin-table th { background:#1f2937; color:#fff; padding:8px 12px; text-align:left; font-size:11px; }
+  .margin-table td { padding:8px 12px; border-bottom:1px solid #f3f4f6; }
+  .margin-table tr:last-child td { border-bottom:none; }
+
+  .oa-list { list-style:none; display:flex; flex-direction:column; gap:6px; }
+  .oa-list li {
+    background:#f9fafb; border-radius:7px; padding:10px 14px;
+    font-size:13px; display:flex; gap:10px; align-items:start;
+    border:1px solid var(--border);
+  }
+  .oa-list li .num {
+    background:var(--red); color:#fff; border-radius:50%;
+    width:20px; height:20px; font-size:11px; font-weight:700;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px;
+  }
+  .oa-list .risk { font-size:11px; color:#dc2626; margin-top:3px; }
+
+  .faq { display:flex; flex-direction:column; gap:10px; }
+  .faq-item { background:#fff; border:1px solid var(--border); border-radius:8px; overflow:hidden; }
+  .faq-q { background:#f9fafb; padding:12px 16px; font-weight:700; font-size:13px; }
+  .faq-a { padding:12px 16px; font-size:13px; color:#374151; line-height:1.6; }
+
+  .warn-box { background:var(--dark); color:#fff; border-radius:10px; padding:18px 22px; margin-top:24px; }
+  .warn-box h3 { color:#fbbf24; font-size:14px; margin-bottom:10px; }
+  .warn-box ol { padding-left:18px; font-size:13px; line-height:1.8; }
+  .warn-box li { margin-bottom:4px; }
+  .warn-box li strong { color:#f9a8d4; }
+
+  footer { text-align:center; padding:20px; font-size:12px; color:var(--sub); border-top:1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html">← Knowledge Base Home</a>
+  <span>/</span>
+  <span>Quotation Approval Guide</span>
+</nav>
+
+<header>
+  <h1>📋 Quotation Application Guide · OA Approval Reference</h1>
+  <p>International Logistics Product Quotation Application Standards · Required Reading for New Hires</p>
+</header>
+
+<main>
+
+  <div class="section-title">Step 1 — New Hire Quick-Start Flow</div>
+  <div class="flow">
+    <div class="flow-step" style="border-left:4px solid #3b82f6;">
+      <h4>① Receive Customer Requirements</h4>
+      <p>Clarify product type, destination country, volume, and service requirements.</p>
+    </div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-step" style="border-left:4px solid #f59e0b;">
+      <h4>② Determine If OA Approval Is Required</h4>
+      <p><strong>Not required:</strong> using 100% current valid standard price list + zero discount — sign contract directly.<br>
+         <strong>Required:</strong> any discount / non-standard solution / expired price list → submit OA approval.</p>
+    </div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-step" style="border-left:4px solid var(--red);">
+      <h4>③ Determine Approval Authority</h4>
+      <p><strong>HQ approval:</strong> B2B import/export, overseas warehouse B2B/self-op, storage/first-mile/reverse logistics<br>
+         <strong>Regional approval (within discount guidelines):</strong> cross-border express, international courier, B2C overseas fulfillment, B2C last-mile delivery (non-Middle East)</p>
+    </div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-step" style="border-left:4px solid var(--green);">
+      <h4>④ Submit OA Approval</h4>
+      <p>Standard quote → simplified approval. Non-standard quote → contact Solutions Team first to initiate project evaluation, then submit OA (if above threshold, non-standard review committee required).</p>
+    </div>
+  </div>
+
+  <div class="section-title">Standard vs Non-Standard Quotation</div>
+  <div class="two-col">
+    <div class="card">
+      <h3 style="color:#3b82f6;">📦 Standard Product (Simple Mode)</h3>
+      <p style="margin-bottom:8px;"><strong>Characteristics:</strong> Transparent pricing, common requirements, standardized elements.</p>
+      <p style="margin-bottom:8px;"><strong>Applicable to:</strong> Cross-border express, international courier, pure B2C overseas fulfillment — all with fixed price lists.</p>
+      <p style="margin-bottom:8px;"><strong>Pricing:</strong> Strictly unified by product dimension; download the latest price list from Jingpan.</p>
+      <p><strong>Approval:</strong> Regional (within discount guidelines) / HQ (exceeds discount guidelines)</p>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--red);">⚙️ Non-Standard Quotation (Complex Mode)</h3>
+      <p style="margin-bottom:8px;"><strong>Characteristics:</strong> Customized, individual requirements, service standards and operations negotiated separately.</p>
+      <p style="margin-bottom:8px;"><strong>Applicable to:</strong> ① Pricing model outside standard parameters (e.g., all-in bundled) ② Outsourced operations not using JD systems ③ Full-warehouse bundled solutions</p>
+      <p style="margin-bottom:8px;"><strong>Pricing:</strong> No published product prices; manually calculated based on full-chain cost + customer value expectation.</p>
+      <p><strong>⚠️ Note:</strong> Monthly avg. revenue below CNY 50,000 is <strong>NOT allowed</strong> to use non-standard quotation (excluding 2B import/export single inquiries).</p>
+    </div>
+  </div>
+
+  <div class="section-title">Traffic Light: Is OA Approval Required?</div>
+  <div class="two-col">
+    <div class="light-green">
+      <h4>🟢 Green: No OA Required (rare)</h4>
+      <p style="font-size:13px;margin-bottom:8px;">Both conditions must be met:</p>
+      <ul>
+        <li><strong>Not expired:</strong> Quote validity falls within the current product price list validity period</li>
+        <li><strong>No changes:</strong> 100% uses standard product price list with no discounts or modifications of any kind</li>
+      </ul>
+    </div>
+    <div class="light-red">
+      <h4>🔴 Red: OA Required (most cases)</h4>
+      <p style="font-size:13px;margin-bottom:8px;">Any one of the following triggers an immediate OA submission:</p>
+      <ul>
+        <li><strong>Discount applied:</strong> Including discounts within or outside guidelines, or custom discounts</li>
+        <li><strong>Non-standard quote:</strong> Tender projects or solution-based quotes (even if margin exceeds control standard)</li>
+        <li><strong>Expired price list:</strong> e.g., using a 2022 warehouse price list or other expired version</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-title">Approval Authority Quick Reference</div>
+  <table class="approval-table">
+    <tr>
+      <th>Approval Type</th>
+      <th>Applicable Business</th>
+      <th>Trigger</th>
+    </tr>
+    <tr>
+      <td><span class="badge badge-hq">HQ Approval</span></td>
+      <td>B2B import/export, overseas delivery B2B, overseas warehousing (storage/first-mile/reverse)</td>
+      <td>All cases → HQ</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-rg">Regional Closed-Loop Approval</span></td>
+      <td>Cross-border express, international courier, B2C overseas delivery (non-Middle East), integrated fulfillment</td>
+      <td>Within discount range → Regional; exceeds range / non-standard → HQ</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-hq">HQ Approval (Special)</span></td>
+      <td>B2C import (B2C overseas delivery Middle East)</td>
+      <td>All cases regardless of standard/non-standard</td>
+    </tr>
+  </table>
+
+  <div class="section-title">Pricing Baseline &amp; Gross Margin Controls</div>
+  <div class="card" style="margin-bottom:16px;">
+    <h3>Dual-Track Control System</h3>
+    <p style="margin-bottom:12px; font-size:13px; color:var(--sub);">Core principle: <strong>Standard quotes controlled by discount guidelines; non-standard quotes controlled by gross margin.</strong></p>
+    <table class="margin-table">
+      <tr>
+        <th>Business Type</th><th>Control Dimension</th><th>Applicable Products</th><th>Key Requirements</th>
+      </tr>
+      <tr>
+        <td><strong>Standard Quote</strong></td>
+        <td>Discount Guidelines</td>
+        <td>Overseas fulfillment, B2C overseas delivery, B2C export (courier/express)</td>
+        <td>Discount must be within approval guidelines; download latest price list from Jingpan</td>
+      </tr>
+      <tr>
+        <td><strong>Non-Standard Quote</strong></td>
+        <td>Gross Margin Control</td>
+        <td>B2B export/import, B2C import, B2B overseas delivery, non-standard warehousing, non-standard courier</td>
+        <td>Must strictly meet minimum margin requirements; below control line must be reported to non-standard review committee</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Non-Standard Quotation Minimum Gross Margin Reference</h3>
+    <table class="margin-table">
+      <tr><th>Business Type</th><th>Min. Gross Margin</th></tr>
+      <tr><td>International Transport (Cross-border)</td><td style="color:var(--red);font-weight:700;">&lt;6% → Review Required</td></tr>
+      <tr><td>Overseas Delivery &amp; Distribution</td><td style="color:var(--red);font-weight:700;">&lt;4% → Review Required</td></tr>
+      <tr><td>Self-Op Warehouse Fulfillment</td><td style="color:var(--red);font-weight:700;">&lt;8% → Review Required</td></tr>
+      <tr><td>Co-Warehouse / Pure Storage</td><td style="color:var(--red);font-weight:700;">&lt;10% → Review Required</td></tr>
+      <tr><td>Last-Mile Delivery</td><td style="color:var(--red);font-weight:700;">Negative Margin → Strictly Prohibited</td></tr>
+    </table>
+  </div>
+
+  <div class="section-title">Non-Standard Review Committee Triggers</div>
+  <div class="card">
+    <p style="font-size:13px; color:var(--sub); margin-bottom:12px;">Any of the following triggers must go through the review committee before OA submission — no bypassing.</p>
+    <table class="margin-table">
+      <tr><th>Category</th><th>Specific Scenario</th></tr>
+      <tr><td>Prohibited Entry</td><td>Annual revenue &lt;CNY 2M and not using standard price list / no DG qualification but DG goods involved</td></tr>
+      <tr><td>Offline Settlement</td><td>Unable to achieve 100% online settlement, requiring manual price adjustments</td></tr>
+      <tr><td>Margin Below Floor</td><td>Below minimum gross margin rates listed above</td></tr>
+      <tr><td>Loss Continues After Renewal</td><td>After price increase, margin still &lt;6% (local delivery &lt;4%)</td></tr>
+      <tr><td>Contract Risk</td><td>Contracts with strict penalty clauses or liability ≥ CNY 1M</td></tr>
+      <tr><td>Self-Op Pure Storage / Lease</td><td>Introducing pure storage or warehouse rental clients to self-op warehouses without last-mile delivery</td></tr>
+      <tr><td>Major Resource Investment</td><td>One-time equipment/facility investment &gt; CNY 1M</td></tr>
+      <tr><td>Outsourced Operations</td><td>Warehouse operation projects not using JD systems</td></tr>
+    </table>
+    <p style="font-size:12px; color:var(--sub); margin-top:10px;">The review committee meets weekly; urgent projects can be arranged separately with the coordinator. Verbal decision on the day; written conclusion the next day.</p>
+  </div>
+
+  <div class="section-title">Key OA Submission Fields (14 Common Error Points)</div>
+  <ol class="oa-list">
+    <li>
+      <span class="num">1</span>
+      <div><strong>Sales Department Level 1 (Required)</strong> — Select the correct Level 1 department from the dropdown
+        <p class="risk">⚠️ Wrong selection disrupts regional approval routing, causing rejection and resubmission</p></div>
+    </li>
+    <li>
+      <span class="num">2</span>
+      <div><strong>CRM Opportunity Quotation Task Code</strong> — Domestic business must fill in the T-code
+        <p class="risk">⚠️ Missing this directly blocks process flow</p></div>
+    </li>
+    <li>
+      <span class="num">3</span>
+      <div><strong>Non-Standard Solution ERP Number</strong> — Non-standard quotes must include solution name/ERP number for traceability</div>
+    </li>
+    <li>
+      <span class="num">4</span>
+      <div><strong>Customer EBU/KH Code</strong> — New customers without a code: enter "C Code"; existing customers: enter correct code
+        <p class="risk">⚠️ Incorrect entry may cause billing disputes</p></div>
+    </li>
+    <li>
+      <span class="num">5</span>
+      <div><strong>Standard / Non-Standard Product (Required)</strong> — Accurately distinguish — determines approval flow direction
+        <p class="risk">⚠️ Wrong selection triggers the wrong approval process</p></div>
+    </li>
+    <li>
+      <span class="num">6</span>
+      <div><strong>Select Country (Before Product)</strong> — Must select country first, then product — order cannot be reversed
+        <p class="risk">⚠️ Wrong order may prevent product selection</p></div>
+    </li>
+    <li>
+      <span class="num">7</span>
+      <div><strong>Select Product (4-Way Consistency)</strong> — Product on quotation = actual shipped product = billing product = system-recorded product
+        <p class="risk">⚠️ Inconsistency causes management report errors and billing disputes</p></div>
+    </li>
+    <li>
+      <span class="num">8</span>
+      <div><strong>Customer Payment Terms</strong> — Fill in accurately — capital cost must be factored in P&amp;L calculation</div>
+    </li>
+    <li>
+      <span class="num">9</span>
+      <div><strong>Supplier Payment Terms</strong> — Standard products: enter "/"; non-standard quotes: must accurately fill in supplier payment terms</div>
+    </li>
+    <li>
+      <span class="num">10</span>
+      <div><strong>Customer Overdue Payments</strong> — Outstanding overdue payments must be collected and cleared before entering the approval process
+        <p class="risk">🚫 Strictly prohibited to conceal customer debt status</p></div>
+    </li>
+    <li>
+      <span class="num">11</span>
+      <div><strong>Customer Committed Volume &amp; Revenue</strong> — Fill in accurately; failure to meet commitments will trigger re-evaluation of discount authorization</div>
+    </li>
+    <li>
+      <span class="num">12</span>
+      <div><strong>Product Name / DG Declaration</strong> — Declare truthfully
+        <p class="risk">🚫 Strictly prohibited to declare DG goods as regular cargo — any accident makes the responsible party liable for all losses</p></div>
+    </li>
+    <li>
+      <span class="num">13</span>
+      <div><strong>Discount Validity Period</strong> — New fulfillment clients typically ≤3 months; cross-border express discount typically 1 month; non-standard up to 12 months
+        <p class="risk">🚫 Backdating discounts of any form is strictly prohibited; exceptional cases must go through financial adjustment process with C1 written approval</p></div>
+    </li>
+    <li>
+      <span class="num">14</span>
+      <div><strong>Attachments (Required for Non-Standard)</strong> — Non-standard quotes must upload a P&amp;L model including [selling price, cost, profit/loss, cost cycle]
+        <p class="risk">🚫 Uploading only chat screenshots is strictly prohibited</p></div>
+    </li>
+  </ol>
+
+  <div class="section-title">New Hire FAQ</div>
+  <div class="faq">
+    <div class="faq-item">
+      <div class="faq-q">Q1: A customer wants a discount — can I just offer 10% off?</div>
+      <div class="faq-a">Check the discount guidelines first: within range → standard regional approval; exceeds range → prepare non-standard materials and submit for HQ approval. Never verbally commit to a discount without approved authorization.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q2: Does all APAC business require HQ approval?</div>
+      <div class="faq-a">No! Cross-border express within the discount guidelines only needs regional approval. Don't add unnecessary steps and waste time.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q3: What if the customer says they won't use the JD system — only their own?</div>
+      <div class="faq-a">This falls under "outsourced warehouse operations" — must go through the non-standard review committee with higher margin requirements. Cannot sign contract directly.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q4: What if my OA submission is rejected?</div>
+      <div class="faq-a">Read the rejection reason carefully first. If unsure, immediately consult your mentor. Don't re-submit casually after editing — it may fail again.</div>
+    </div>
+  </div>
+
+  <div class="warn-box">
+    <h3>⚠️ The Three Iron Rules (Must Know by Heart)</h3>
+    <ol>
+      <li><strong>Never conceal dangerous goods</strong> — any accident makes the individual personally liable.</li>
+      <li><strong>Never backdate discounts</strong> — all retroactive adjustments must go through the financial adjustment process with C1-level written approval.</li>
+      <li><strong>Non-standard quotes must clear the review committee first</strong> — submitting OA without review will be voided, wasting everyone's time.</li>
+    </ol>
+  </div>
+
+</main>
+
+<footer>
+  Source: International Logistics Product Quotation Application Standards · <a href="index.html">Return to Knowledge Base Home</a>
+</footer>
+
+</body>
+</html>

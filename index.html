@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JDL Sales Training Knowledge Base</title>
+<style>
+  :root {
+    --red: #E31837;
+    --dark: #1a1a2e;
+    --card-bg: #ffffff;
+    --border: #e5e7eb;
+    --text: #1f2937;
+    --sub: #6b7280;
+    --hover: #fff5f7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f3f4f6; color: var(--text); }
+
+  header {
+    background: var(--dark);
+    color: #fff;
+    padding: 28px 40px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    border-bottom: 4px solid var(--red);
+  }
+  header .logo { font-size: 28px; font-weight: 900; color: var(--red); letter-spacing: 1px; }
+  header h1 { font-size: 20px; font-weight: 600; }
+  header p { font-size: 13px; opacity: .7; margin-top: 3px; }
+
+  .meta-bar {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 40px;
+    font-size: 12px;
+    color: var(--sub);
+    display: flex;
+    gap: 24px;
+  }
+  .meta-bar span strong { color: var(--text); }
+
+  main { max-width: 1100px; margin: 32px auto; padding: 0 24px 60px; }
+
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--red);
+    margin: 36px 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 22px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    transition: box-shadow .2s, transform .15s, background .15s;
+    cursor: pointer;
+  }
+  .card:hover {
+    box-shadow: 0 6px 20px rgba(0,0,0,.10);
+    transform: translateY(-2px);
+    background: var(--hover);
+    border-color: var(--red);
+  }
+  .card-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .card-body h3 { font-size: 15px; font-weight: 700; margin-bottom: 5px; }
+  .card-body p { font-size: 12.5px; color: var(--sub); line-height: 1.55; }
+  .card-body .tags { margin-top: 8px; display: flex; gap: 5px; flex-wrap: wrap; }
+  .tag {
+    font-size: 11px; padding: 2px 8px; border-radius: 20px;
+    background: #f3f4f6; color: var(--sub); font-weight: 500;
+  }
+  .tag.red { background: #fef2f2; color: var(--red); }
+
+  .quick-ref {
+    background: var(--dark);
+    color: #fff;
+    border-radius: 12px;
+    padding: 22px 28px;
+    margin-top: 36px;
+  }
+  .quick-ref h2 { font-size: 15px; font-weight: 700; margin-bottom: 14px; color: #fbbf24; }
+  .qr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+  .qr-item {
+    background: rgba(255,255,255,.06);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+  .qr-item strong { display: block; color: #f9a8d4; font-size: 13px; margin-bottom: 3px; }
+
+  .alert {
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    border-left: 4px solid var(--red);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-top: 24px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .alert strong { color: var(--red); }
+
+  footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+    color: var(--sub);
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">JDL</div>
+  <div>
+    <h1>JD Logistics Europe · Sales Training Knowledge Base</h1>
+    <p>Internal reference for the EU sales team · JDL Global Warehouse &amp; Distribution</p>
+  </div>
+</header>
+
+<div class="meta-bar">
+  <span>Updated: <strong>2026-06-22</strong></span>
+  <span>Coverage: <strong>DE · PL · FR · UK · NL · BE · ES · IT · HU</strong></span>
+  <span>Modules: <strong>6</strong></span>
+  <span>Source: <strong>materials/ internal documents</strong></span>
+</div>
+
+<main>
+
+  <div class="section-title">Core Sales Modules</div>
+  <div class="grid">
+
+    <a href="eu_warehouse.html" class="card">
+      <div class="card-icon" style="background:#fef2f2;">🏭</div>
+      <div class="card-body">
+        <h3>EU Warehouse Capacity Map</h3>
+        <p>Real-time capacity across 9 countries · 30 warehouses, utilization rates, target customers and April 2026 campaign priorities.</p>
+        <div class="tags">
+          <span class="tag red">30 Warehouses</span>
+          <span class="tag">~32k Free Pallets</span>
+          <span class="tag">B2B/B2C</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="quotation_process.html" class="card">
+      <div class="card-icon" style="background:#eff6ff;">📋</div>
+      <div class="card-body">
+        <h3>Quotation Approval Full Guide</h3>
+        <p>Standard vs non-standard decisions, OA approval paths, gross margin controls, common mistakes and FAQ.</p>
+        <div class="tags">
+          <span class="tag red">OA Approval</span>
+          <span class="tag">Discount Control</span>
+          <span class="tag">Margin Red Lines</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="lastmile_nl.html" class="card">
+      <div class="card-icon" style="background:#f0fdf4;">🇳🇱</div>
+      <div class="card-body">
+        <h3>NL Last-Mile Product Matrix</h3>
+        <p>Full product comparison across DHL / DPD / UPS / B2C Europe — quick selection guide and customer profiles.</p>
+        <div class="tags">
+          <span class="tag">Next Day</span>
+          <span class="tag">DG</span>
+          <span class="tag">Returns</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="lastmile_uk.html" class="card">
+      <div class="card-icon" style="background:#fefce8;">🇬🇧</div>
+      <div class="card-body">
+        <h3>UK Last-Mile Product Matrix</h3>
+        <p>Full coverage across Evri / Royal Mail / DHL / DPD / UPS / FedEx — 1-hour delivery window, domestic + international.</p>
+        <div class="tags">
+          <span class="tag">6 Carriers</span>
+          <span class="tag">DG Capable</span>
+          <span class="tag">Full UK Coverage</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="warehouse_directory.html" class="card">
+      <div class="card-icon" style="background:#fdf4ff;">🗂️</div>
+      <div class="card-body">
+        <h3>Warehouse Directory</h3>
+        <p>Warehouse codes, addresses, slot types, remaining capacity, special notes and restrictions.</p>
+        <div class="tags">
+          <span class="tag">Self-Operated</span>
+          <span class="tag">Co-Warehouse</span>
+          <span class="tag">Live Capacity</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="sales_workflow.html" class="card">
+      <div class="card-icon" style="background:#fff7ed;">⚡</div>
+      <div class="card-body">
+        <h3>Sales Workflow SOP</h3>
+        <p>Full pipeline from CRM registration → product matching → solution discussion → contract signing, with tool links.</p>
+        <div class="tags">
+          <span class="tag">CRM</span>
+          <span class="tag">Standard First</span>
+          <span class="tag">Weekly Cadence</span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- Quick Reference -->
+  <div class="quick-ref">
+    <h2>⚡ Quick Reference Handbook (Find answers in 30 seconds)</h2>
+    <div class="qr-grid">
+      <div class="qr-item">
+        <strong>Customer asking for a discount?</strong>
+        Check discount guidelines → within range: regional approval → exceeds range: HQ approval → non-standard: review committee first
+      </div>
+      <div class="qr-item">
+        <strong>Which warehouses have free capacity?</strong>
+        PL Poznań 10k sqm (new) · NL Venray2 4.9k · DE Duisburg DG 3k · HU Budapest 4.1k
+      </div>
+      <div class="qr-item">
+        <strong>Customer has DG goods — where to match?</strong>
+        DE Frankfurt/Duisburg DG · FR Amiens · UK Coventry+FedEx · NL Tilburg (UPS)
+      </div>
+      <div class="qr-item">
+        <strong>This month's campaign priorities?</strong>
+        1.Poznań B2C · 2.Duisburg DG pre-sales · 3.Coventry Bulky · 4.Venray2 Fashion · 5.Budapest EV
+      </div>
+      <div class="qr-item">
+        <strong>Most cost-effective NL small parcel option?</strong>
+        NL B2C Europe Parcel Plus (≤30kg, multi-country, fewest surcharges)
+      </div>
+      <div class="qr-item">
+        <strong>UK precise time-window delivery?</strong>
+        GB DPD Next Day — Predict service, 1-hour window notified by SMS/email in advance
+      </div>
+      <div class="qr-item">
+        <strong>Minimum monthly revenue for non-standard quote?</strong>
+        Monthly avg. revenue must be ≥ CNY 50,000 (excluding 2B import/export single inquiries)
+      </div>
+      <div class="qr-item">
+        <strong>Where must new leads be registered?</strong>
+        CRM + pre-sales pipeline tracker (discussed in weekly meetings; priority to fastest-to-land)
+      </div>
+    </div>
+  </div>
+
+  <!-- Red Lines Alert -->
+  <div class="alert">
+    <strong>⚠️ Sales Red Lines (violations are individual responsibility)</strong><br>
+    1. <strong>Never conceal dangerous goods</strong> — any accident makes the responsible individual personally liable.<br>
+    2. <strong>Never backdate discounts</strong> — any retroactive adjustment must go through the financial adjustment process with C1 written approval.<br>
+    3. <strong>Non-standard quotes must clear the review committee first</strong> — OA submissions bypassing review will be rejected and voided.<br>
+    4. <strong>Monthly revenue below CNY 50k cannot use non-standard quotation</strong> (except 2B import/export single inquiries).
+  </div>
+
+</main>
+
+<footer>
+  JD Logistics Europe · Sales Training Knowledge Base · Based on materials/ internal documents · 2026-06-22
+</footer>
+
+</body>
+</html>

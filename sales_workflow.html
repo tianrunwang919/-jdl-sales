@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales Workflow SOP · JDL Sales Knowledge Base</title>
+<style>
+  :root { --red:#E31837; --dark:#1a1a2e; --border:#e5e7eb; --sub:#6b7280; --green:#059669; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; background:#f3f4f6; color:#1f2937; font-size:14px; line-height:1.6; }
+
+  nav { background:var(--dark); color:#fff; padding:12px 32px; font-size:13px; display:flex; align-items:center; gap:10px; border-bottom:3px solid var(--red); }
+  nav a { color:#f9a8d4; text-decoration:none; }
+  nav span { opacity:.4; }
+
+  header { background:var(--dark); color:#fff; padding:24px 32px 20px; border-bottom:4px solid var(--red); }
+  header h1 { font-size:22px; font-weight:800; }
+  header p { font-size:13px; opacity:.7; margin-top:4px; }
+
+  main { max-width:960px; margin:24px auto; padding:0 24px 60px; }
+
+  .section-title {
+    font-size:12px; font-weight:700; text-transform:uppercase;
+    letter-spacing:1.5px; color:var(--red); margin:32px 0 14px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .section-title::after { content:''; flex:1; height:1px; background:var(--border); }
+
+  .workflow { display:flex; flex-direction:column; }
+  .wf-step { display:flex; gap:0; align-items:stretch; }
+  .wf-line { display:flex; flex-direction:column; align-items:center; width:48px; flex-shrink:0; }
+  .wf-circle {
+    width:32px; height:32px; border-radius:50%;
+    background:var(--red); color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-size:14px; font-weight:900; flex-shrink:0; margin-top:14px;
+  }
+  .wf-connector { flex:1; width:2px; background:var(--border); margin-left:-1px; }
+  .wf-step:last-child .wf-connector { display:none; }
+  .wf-body {
+    flex:1; background:#fff; border:1px solid var(--border); border-radius:10px;
+    padding:16px 18px; margin:8px 0 6px;
+  }
+  .wf-body h4 { font-size:15px; font-weight:700; margin-bottom:6px; }
+  .wf-body p { font-size:13px; color:#374151; line-height:1.6; }
+  .wf-body .link-box {
+    background:#f9fafb; border:1px solid var(--border); border-radius:6px;
+    padding:8px 12px; margin-top:10px; font-size:12.5px; line-height:1.7;
+  }
+  .wf-body .link-box strong { color:var(--red); }
+
+  .principles { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media(max-width:680px) { .principles { grid-template-columns:1fr; } }
+  .principle-card { background:#fff; border:1px solid var(--border); border-radius:10px; padding:16px 18px; }
+  .principle-card h4 { font-size:14px; font-weight:700; margin-bottom:8px; }
+  .principle-card p { font-size:12.5px; color:#374151; }
+  .principle-card .num {
+    display:inline-block; background:var(--red); color:#fff;
+    width:22px; height:22px; border-radius:50%; font-size:12px; font-weight:700;
+    text-align:center; line-height:22px; margin-right:6px;
+  }
+
+  .tools-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:10px; }
+  .tool-card { background:#fff; border:1px solid var(--border); border-radius:8px; padding:14px 16px; }
+  .tool-card h5 { font-size:13px; font-weight:700; margin-bottom:5px; }
+  .tool-card p { font-size:11.5px; color:var(--sub); }
+
+  .decision-box { background:var(--dark); color:#fff; border-radius:10px; padding:20px 24px; margin-top:24px; }
+  .decision-box h3 { color:#fbbf24; font-size:14px; font-weight:700; margin-bottom:14px; }
+  .decision-list { display:flex; flex-direction:column; gap:8px; }
+  .decision-item { background:rgba(255,255,255,.07); border-radius:8px; padding:10px 14px; font-size:13px; display:flex; gap:10px; }
+  .decision-item .q { color:#93c5fd; font-weight:700; flex-shrink:0; }
+  .decision-item .a { color:#e5e7eb; }
+
+  footer { text-align:center; padding:20px; font-size:12px; color:var(--sub); border-top:1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html">&#8592; Knowledge Base Home</a>
+  <span>/</span>
+  <span>Sales Workflow SOP</span>
+</nav>
+
+<header>
+  <h1>&#9889; Sales Workflow SOP</h1>
+  <p>Full pipeline from lead discovery to contract signing · Based on work flow.docx</p>
+</header>
+
+<main>
+
+  <div class="section-title">Core Sales Process (Full Lead Lifecycle)</div>
+  <div class="workflow">
+
+    <div class="wf-step">
+      <div class="wf-line">
+        <div class="wf-circle">1</div>
+        <div class="wf-connector"></div>
+      </div>
+      <div class="wf-body">
+        <h4>Discover Lead &amp; Register in CRM</h4>
+        <p>All new leads <strong>must</strong> be registered in CRM and entered in the pre-sales pipeline tracker. This is the foundation for subsequent quotation approval (OA) and weekly meeting discussions.</p>
+        <div class="link-box">
+          <strong>Pre-Sales Tracker:</strong> log lead name, client info, product type, estimated volume, estimated start date<br>
+          <strong>CRM:</strong> register the opportunity, generate T-code (required for domestic business)
+        </div>
+      </div>
+    </div>
+
+    <div class="wf-step">
+      <div class="wf-line">
+        <div class="wf-circle">2</div>
+        <div class="wf-connector"></div>
+      </div>
+      <div class="wf-body">
+        <h4>Product Matching — Standard Products First</h4>
+        <p>Upon receiving client requirements, <strong>first check the standard product range</strong> (EU standard product list updated weekly). Standard product quotes have a simple process and faster approval — always prioritize them. Warehouse capacity is updated weekly — always confirm the latest before use.</p>
+        <div class="link-box">
+          <strong>EU Standard Product Range:</strong> refer to the internal standard product list<br>
+          <strong>Warehouse Capacity (weekly update):</strong> refer to <a href="eu_warehouse.html">EU Warehouse Capacity Map</a> or <a href="warehouse_directory.html">Warehouse Directory</a><br>
+          <strong>Custom Solution:</strong> if standard products don't fit, contact Solutions Team via the communication matrix
+        </div>
+      </div>
+    </div>
+
+    <div class="wf-step">
+      <div class="wf-line">
+        <div class="wf-circle">3</div>
+        <div class="wf-connector"></div>
+      </div>
+      <div class="wf-body">
+        <h4>Quotation Application (OA Approval)</h4>
+        <p>Most discounted quotes require OA approval. See the <a href="quotation_process.html" style="color:var(--red);">Quotation Approval Full Guide</a> for criteria, approval paths and field requirements.</p>
+        <div class="link-box">
+          <strong>Non-Standard Extra Steps:</strong> contact Solutions Team &#8594; project evaluation &#8594; pass non-standard review committee &#8594; then submit OA<br>
+          <strong>Key Rule:</strong> non-standard quote monthly avg. revenue must be &#8805;CNY 50,000 (excluding 2B import/export single inquiries)
+        </div>
+      </div>
+    </div>
+
+    <div class="wf-step">
+      <div class="wf-line">
+        <div class="wf-circle">4</div>
+        <div class="wf-connector"></div>
+      </div>
+      <div class="wf-body">
+        <h4>Weekly Planning &amp; Meeting Follow-Up</h4>
+        <p>Each week, build your push plan based on realistic timelines. <strong>Focus on leads that can land soonest</strong> — not just the largest potential ones. New leads and priority projects are reviewed in the weekly meeting; pace is set by the weekly meeting.</p>
+        <div class="link-box">
+          <strong>Weekly Meeting:</strong> review new leads and priority projects; everyone must prepare their weekly plan in advance<br>
+          <strong>Priority Rule:</strong> projects with a confirmed inbound/delivery date &gt; large but distant opportunities
+        </div>
+      </div>
+    </div>
+
+    <div class="wf-step">
+      <div class="wf-line">
+        <div class="wf-circle">5</div>
+        <div class="wf-connector"></div>
+      </div>
+      <div class="wf-body">
+        <h4>Product Development (Long-Term)</h4>
+        <p>If you identify a market need that the current product matrix cannot serve, contact Tian to create a business case (including volume forecast and development plan). Short-term: meet revenue targets; long-term: build product capabilities suited to the European market.</p>
+      </div>
+    </div>
+
+    <div class="wf-step">
+      <div class="wf-line">
+        <div class="wf-circle">6</div>
+      </div>
+      <div class="wf-body">
+        <h4>Sign &amp; Onboard</h4>
+        <p>OA approved &#8594; contract signed &#8594; arrange first inbound &#8594; update opportunity status in CRM.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-title">Sales Priority Principles</div>
+  <div class="principles">
+    <div class="principle-card">
+      <h4><span class="num">1</span>Standard Products First</h4>
+      <p>Standard products have a ready price list and a simple approval process (regional approval only) — can move quickly. Non-standard products always require the review committee, which is time-intensive.</p>
+    </div>
+    <div class="principle-card">
+      <h4><span class="num">2</span>Fastest to Land Wins</h4>
+      <p>Prioritize clients with a confirmed first inbound date over those with large volumes but uncertain timing. Weekly meetings are based on realistic timelines.</p>
+    </div>
+    <div class="principle-card">
+      <h4><span class="num">3</span>Match Warehouse Capacity</h4>
+      <p>Check the latest warehouse capacity weekly and match client requirements to warehouses with free space. Priority: fill new warehouses like Poznań, Coventry, and Venray 2.</p>
+    </div>
+    <div class="principle-card">
+      <h4><span class="num">4</span>Non-Standard Requires a Project</h4>
+      <p>If a client need cannot be met by standard products, do not commit on your own — contact Solutions Team for evaluation first, then decide whether to create a project.</p>
+    </div>
+  </div>
+
+  <div class="section-title">Tools &amp; Resources</div>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <h5>&#127981; Warehouse Capacity Map</h5>
+      <p>Updated weekly; check free pallet slots; confirm warehouse product qualifications</p>
+    </div>
+    <div class="tool-card">
+      <h5>&#128203; Standard Product List</h5>
+      <p>EU standard product range; confirm whether quote qualifies for simplified process</p>
+    </div>
+    <div class="tool-card">
+      <h5>&#128176; Discount Control Guidelines</h5>
+      <p>Latest discount guidelines and margin control lines by product (updated 2026.6.8)</p>
+    </div>
+    <div class="tool-card">
+      <h5>&#128260; Communication Matrix</h5>
+      <p>Contact the relevant Solutions team member for custom solutions</p>
+    </div>
+    <div class="tool-card">
+      <h5>&#128202; CRM System</h5>
+      <p>Lead registration, T-code generation, OA quotation task linking</p>
+    </div>
+    <div class="tool-card">
+      <h5>&#128221; OA Approval System</h5>
+      <p>JoySky system; standard products and cross-border express have different entry points</p>
+    </div>
+  </div>
+
+  <div class="decision-box">
+    <h3>&#129300; Decision Logic for Uncertain Situations</h3>
+    <div class="decision-list">
+      <div class="decision-item">
+        <span class="q">Q:</span>
+        <span class="a">Not sure if we can take this client's requirement — how do I judge?</span>
+      </div>
+      <div class="decision-item">
+        <span class="q">A:</span>
+        <span class="a">Check the standard product list &#8594; if not in scope, contact Solutions Team &#8594; do not make commitments to the client; wait for the evaluation result</span>
+      </div>
+      <div class="decision-item">
+        <span class="q">Q:</span>
+        <span class="a">The client is pushing for a quote but I'm not sure on price — can I give an estimate?</span>
+      </div>
+      <div class="decision-item">
+        <span class="q">A:</span>
+        <span class="a">You can give a preliminary range, but clearly state "pending OA approval" — do not make a formal price commitment before approval</span>
+      </div>
+      <div class="decision-item">
+        <span class="q">Q:</span>
+        <span class="a">How should I prioritize my weekly plan?</span>
+      </div>
+      <div class="decision-item">
+        <span class="q">A:</span>
+        <span class="a">Sort by "earliest first inbound date"; prioritize projects with a firm timeline; maintain groundwork on long-term opportunities without letting them consume your main focus</span>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  Source: work flow.docx · <a href="index.html">Return to Knowledge Base Home</a>
+</footer>
+
+</body>
+</html>
